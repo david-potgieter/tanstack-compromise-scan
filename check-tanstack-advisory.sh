@@ -4,8 +4,7 @@
 
 set -euo pipefail
 
-SEARCH_ROOT="${1:-$(dirname "$0")}"
-
+SEARCH_ROOT="${1:-$PWD}"
 
 # All malicious "package@version" pairs from the advisory
 MALICIOUS_PAIRS="
@@ -137,6 +136,11 @@ done < <(find "$SEARCH_ROOT" -name "bun.lock" \
 
 printf "\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
 printf "Scanned ${BOLD}%d${RESET} bun.lock file(s)\n" "$found_lockfiles"
+
+if [[ $found_lockfiles -eq 0 ]]; then
+  printf "${BOLD}Warning:${RESET} no bun.lock files found under %s\n" "$SEARCH_ROOT"
+  exit 0
+fi
 
 if [[ $total_hits -gt 0 ]]; then
   printf "${RED}${BOLD}%d vulnerable package(s) found.${RESET}\n\n" "$total_hits"

@@ -139,12 +139,12 @@ printf "\n━━━━━━━━━━━━━━━━━━━━━━━�
 printf "Scanned ${BOLD}%d${RESET} bun.lock file(s)\n" "$found_lockfiles"
 
 if [[ $total_hits -gt 0 ]]; then
-  printf "${RED}${BOLD}%d vulnerable package(s) found — rotate credentials immediately!${RESET}\n\n" "$total_hits"
+  printf "${RED}${BOLD}%d vulnerable package(s) found.${RESET}\n\n" "$total_hits"
   printf "Remediation:\n"
   printf "  1. Update to patched versions (see advisory for each package)\n"
   printf "  2. Delete node_modules + bun.lock, then run: bun install\n"
-  printf "  3. Rotate all credentials (AWS, GCP, npm, GitHub tokens, SSH keys)\n"
-  printf "  4. Review cloud audit logs for activity after May 11 2026 19:20 UTC\n"
+  printf "  3. Review cloud audit logs for activity after May 11 2026 19:20 UTC\n"
+  printf "  4. See https://tanstack.com/blog/npm-supply-chain-compromise-postmortem\n"
   exit 1
 else
   printf "${GREEN}${BOLD}No vulnerable packages found.${RESET}\n"

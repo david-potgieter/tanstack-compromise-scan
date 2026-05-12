@@ -58,13 +58,13 @@ VULNERABLE /your/project
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Scanned 1 bun.lock file(s)
-1 vulnerable package(s) found — rotate credentials immediately!
+1 vulnerable package(s) found.
 
 Remediation:
   1. Update to patched versions (see advisory for each package)
   2. Delete node_modules + bun.lock, then run: bun install
-  3. Rotate all credentials (AWS, GCP, npm, GitHub tokens, SSH keys)
-  4. Review cloud audit logs for activity after May 11 2026 19:20 UTC
+  3. Review cloud audit logs for activity after May 11 2026 19:20 UTC
+  4. See https://tanstack.com/blog/npm-supply-chain-compromise-postmortem
 ```
 
 ## Limitations
